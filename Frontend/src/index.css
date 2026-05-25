@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+@import "tailwindcss" prefix(tw);
+
+@theme {
+    --font-playfair: 'Playfair Display', sans-serif;
+    --font-montserrat: 'Montserrat', serif;
+    --color-primary: #004D40;
+    --color-secondary: #D4AF37;
+    --color-teritary: #FFFDD0;
+    --color-neutral: #F5F5F5;
+    --color-fifth: #3F4945;
+    --breakpoint-2md:800px;
+    --breakpoint-xs:605px;
+    --breakpoint-mb:425px;
+}
