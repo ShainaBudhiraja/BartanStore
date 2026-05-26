@@ -1,7 +1,10 @@
 import assets from '../../assets/assets';
 import { Button } from 'primereact/button';
+import {useNavigate} from 'react-router-dom'
 
 const HeroSection = () => {
+
+    const navigate=useNavigate();
     return (
         <section className="tw:relative tw:w-full tw:min-h-screen tw:overflow-hidden">
             <img src={assets.HomeP} alt="Luxury cookware" className="tw:w-full tw:h-full tw:absolute tw:inset-0 tw:object-cover"
@@ -22,7 +25,7 @@ const HeroSection = () => {
                         intersection of traditional craftsmanship and intelligent technology.
                     </p>
                     <div className=" tw:flex tw:flex-col tw:md:flex-row tw:items-start tw:gap-4">
-                        <Button className="tw:bg-[#D4A017]! tw:text-black! tw:px-8! tw:lg:px-10! tw:py-3! tw:lg:py-4! tw:rounded-md tw:font-semibold! tw:text-sm tw:md:text-base tw:focus:shadow-none! tw:border-none! tw:w-full tw:md:w-auto">
+                        <Button className="tw:bg-[#D4A017]! tw:text-black! tw:px-8! tw:lg:px-10! tw:py-3! tw:lg:py-4! tw:rounded-md tw:font-semibold! tw:text-sm tw:md:text-base tw:focus:shadow-none! tw:border-none! tw:w-full tw:md:w-auto" onClick={()=>navigate('/shop')}>
                             Shop Now
                         </Button>
                         <Button className="tw:border! tw:border-white! tw:text-white tw:px-8! tw:lg:px-10! tw:py-3! tw:lg:py-4! tw:rounded-md tw:font-semibold! tw:text-sm tw:md:text-base tw:focus:shadow-none! tw:bg-transparent! tw:w-full tw:md:w-auto">

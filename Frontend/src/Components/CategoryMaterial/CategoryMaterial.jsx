@@ -132,29 +132,6 @@ export default function CategoryMaterial() {
                                 <span>$1000+</span>
                             </div>
                         </div>
-
-                        <div>
-
-                            <h4 className="tw:text-[#0D4037] tw:text-[13px] tw:font-semibold tw:tracking-[2px] tw:uppercase tw:mb-6 tw:font-montserrat">
-                                Smart Features
-                            </h4>
-
-                            <div className="tw:flex tw:flex-wrap tw:gap-3">
-
-                                <span className="tw:px-4 tw:py-2 tw:bg-[#EEF2EF] tw:rounded-full tw:text-[12px] tw:text-[#4E5A56]">
-                                    Bluetooth 5.0
-                                </span>
-
-                                <span className="tw:px-4 tw:py-2 tw:bg-[#EEF2EF] tw:rounded-full tw:text-[12px] tw:text-[#4E5A56]">
-                                    App Sync
-                                </span>
-
-                                <span className="tw:px-4 tw:py-2 tw:bg-[#EEF2EF] tw:rounded-full tw:text-[12px] tw:text-[#4E5A56]">
-                                    Haptic Feedback
-                                </span>
-
-                            </div>
-                        </div>
                     </div>
                 </div>
 

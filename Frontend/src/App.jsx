@@ -2,7 +2,6 @@ import {Routes,Route} from 'react-router-dom'
 import Home from "./Pages/Home/Home"
 import Checkout from "./Pages/Checkout/Checkout"
 import Shop from "./Pages/Shop/Shop"
-import Category from "./Pages/Category/Category"
 import AboutUs from "./Pages/AboutUs/AboutUs"
 import Login from "./Pages/Login/Login"
 import Registration from "./Pages/Registration/Registration"
@@ -20,7 +19,6 @@ const App = () => {
         <Route path="/aboutUs" element={<AboutUs/>} />
         <Route path="/checkout" element={<Checkout/>} />
         <Route path="/cart" element={<Cart/>} />
-        <Route path="/category" element={<Category/>} />
         <Route path="/registration" element={<Registration/>} />
         <Route path="/profileAccount" element={<ProfileAccount/>} />
         <Route path="/productDetails" element={<ProductDetails/>} />

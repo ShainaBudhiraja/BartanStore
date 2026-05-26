@@ -109,7 +109,7 @@ const Shipping = () => {
                                 />
                             </div>
 
-                            <div>
+                            <div className="tw:mb-5">
                                 <label className="tw:text-[11px] tw:uppercase tw:tracking-wide tw:text-gray-500 tw:block tw:mb-2">
                                     Postcode
                                 </label>
@@ -119,6 +119,17 @@ const Shipping = () => {
                                     className="tw:w-full tw:border-0! tw:border-b! tw:border-gray-300! tw:rounded-none! tw:focus:shadow-none!"
                                 />
                             </div>
+                        </div>
+                        <div className="tw:mb-5">
+
+                            <label className="tw:text-[11px] tw:uppercase tw:tracking-wide tw:text-gray-500 tw:block tw:mb-2">
+                                Phone Number
+                            </label>
+
+                            <InputText
+                                placeholder="Phone Number"
+                                className="tw:w-full tw:border-0! tw:border-b! tw:border-gray-300! tw:rounded-none! tw:focus:shadow-none!"
+                            />
                         </div>
                     </div>
 

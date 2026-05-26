@@ -1,8 +1,18 @@
-const User = require("../models/User");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+import User from "../models/User.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
-const registerUser = async (req, res) => {
+const generateToken = (id) => {
+    return jwt.sign(
+        { id },
+        process.env.JWT_SECRET,
+        {
+            expiresIn: "30d"
+        }
+    );
+};
+
+export const registerUser = async (req, res) => {
     try {
         const { name, email, password, phone } = req.body;
 
@@ -22,13 +32,14 @@ const registerUser = async (req, res) => {
         const user = await User.create({
             name,
             email,
-            password: hashedPassword,
-            phone
+            password: hashedPassword
         });
 
         res.status(201).json({
-            message: "User registered successfully",
-            user
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            token: generateToken(user._id)
         });
 
     } catch (error) {
@@ -38,7 +49,7 @@ const registerUser = async (req, res) => {
     }
 };
 
-const loginUser = async (req, res) => {
+export const loginUser = async (req, res) => {
     try {
 
         const { email, password } = req.body;
@@ -65,25 +76,14 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Generate JWT token
-        const token = jwt.sign(
-            { id: user._id },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: "30d"
-            }
-        );
-
-        // Success response
+        // Response
         res.status(200).json({
-            message: "Login successful",
-            token,
-            user: {
-                id: user._id,
-                name: user.name,
-                email: user.email
-            }
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            token: generateToken(user._id)
         });
+
 
     } catch (error) {
         res.status(500).json({
@@ -92,7 +92,22 @@ const loginUser = async (req, res) => {
     }
 };
 
-module.exports = {
-    registerUser,
-    loginUser
+// GET PROFILE
+export const getUserProfile = async (req, res) => {
+
+    try {
+
+        const user = await User.findById(req.user.id).select("-password");
+
+        res.status(200).json(user);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+    }
 };
+
+
+
